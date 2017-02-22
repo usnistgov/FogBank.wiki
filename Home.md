@@ -4,7 +4,8 @@ Welcome to **FogBank** - the National Institute of Standards and Technology's 2D
 
 The separation of touching cells in microscopy images is critical for the counting, identification and measurement of individual cells. Segmentation methods based on morphological watersheds are the current state-of-the-art for cell separation. However, over-segmentation of morphological watersheds is a major problem because of the high level of noise in microscopy cell images. We present a new segmentation method called FogBank that accurately separates cells when they are confluent and touching each other. Figure 1 illustrates segmentation outcomes for a set of algorithmic parameters.
 
-![FogBank Summary Figure](images/fogbank_segmentation_figure.png)
+![FogBank Summary Figure](./images/fogbank_segmentation_figure.png)
+
 _Figure 1: Geodesic region growing for single cell edge detection starting from seed points and following the histogram percentile quantization of intensities in grayscale image and geodesic mask constraint. Images 1 to 6 are the masks generated from the 10th, 30th, 50th, 70th, 90th and 100th percentiles_
 
 ## Description
@@ -56,7 +57,7 @@ Click on "Load Images" pushbutton to save the path and load the first image. Use
 
 Please go to the "Foreground Mask" tab to segment the edges of the Region of Interest in your images.
 
-![FogBank Main Tab](images/main_tab.png)
+![FogBank Main Tab](./images/main_tab.png)
 _FogBank Main Tab_
 
 ***
@@ -85,14 +86,14 @@ Visualization Tools:
 * **Display Raw Image:** If checked will display the raw image.
 * **Adjust Contrast:** Will adjust the contrast of the raw image for better viewing.
 
-![FogBank Foreground Tab](images/foreground_tab.png)
+![FogBank Foreground Tab](./images/foreground_tab.png)
 _FogBank Foreground Tab for detecting foreground masks_
 
 ### Import Foreground Mask
 
 If the checkbox **Import Foreground Mask** is checked, this allows for importing the foreground mask from a folder location instead of segmenting it using EGT. The number of masks in the specified folder has to match the number of raw images. Once the folder path and common name are selected, pushing on "**Update Foreground Mask**" will display the imported masks.
 
-![FogBank Import Foreground Tab](images/foreground_tab_import.png)
+![FogBank Import Foreground Tab](./images/foreground_tab_import.png)
 _FogBank Foreground Tab for importing foreground masks_
 
 ***
@@ -113,7 +114,7 @@ The sections below will describe in detail each option.
 * **Minimum Cell Area:** This parameter represents the minimum size that any cellular object must have in order to be recognized as a single cell. Any object with size smaller than this threshold will be deleted from the mask and its corresponding pixels will be assigned to the closest neighboring cell.
 * **Show Labels:** If checkbox selected, the unique number assigned to every single cell detected in the image will be displayed on the image.
 
-![FogBank Object Separation Tab](images/object_separation_tab.png)
+![FogBank Object Separation Tab](./images/object_separation_tab.png)
 _FogBank Object Separation Tab_
 
 ### Use Border Mask
@@ -126,7 +127,7 @@ _d<sub>I</sub>(a,b) = &infin;_, if _a_ and _b_ are not connected in _I_
 
 The geodesic distance prevents pixels that are close to a cell but separated by a border from being assigned to that cell.  Those pixels are instead assigned to a different cell that is further away in terms of number of pixels on the image, but closer in terms of geodesic distance as shown in the following figure.
 
-![Geodesic Distance Example](images/geo_dist.png)
+![Geodesic Distance Example](./images/geo_dist.png)
 _Geodesic Distance Example: A schematic figure to display the allocation of an unassigned pixel (x marked) to the closest seed point (yellow path) by means of the minimum geodesic distance between that pixel and the seed points in the image.  The yellow path has a geodesic distance smaller than the orange or green path.  The red pixels represent cell boundaries that cannot be traversed._
 
 There are two choices to define the border mask: (1) all pixels can be traversed, or (2) the geodesic mask is used. The geodesic mask is a binary image where pixels with value equal to zero represent boundaries that cannot be traversed, and pixels with value equal to one are paths that can connect two pixels of interest together.
@@ -135,10 +136,10 @@ Borders are defined through the input **Percentile Threshold**. These border pix
 
 This mask can help separate single cells with boundaries close to manually drawn ones.
 
-![Border Mask Tab](images/border_mask_tab.png)
+![Border Mask Tab](./images/border_mask_tab.png)
 _Border Mask Creation Tab_
 
-![Hole Breaking Example](images/hole_break_example.png)
+![Hole Breaking Example](./images/hole_break_example.png)
 _Hole Breaking Example_
 
 
@@ -150,7 +151,7 @@ There are four grayscale images that the mitotic detection is operating on and a
 
 The other options in this window are the same as explained previously in the single cell detection window.
 
-![Mitotic Mask Generation Tab](images/mitotic_tab.png)
+![Mitotic Mask Generation Tab](./images/mitotic_tab.png)
 _Mitotic Mask Generation Tab_
 
 
@@ -172,14 +173,14 @@ Seeds pixels can be detected between two percentile values by adjusting the **Pe
 
 **Cluster Seeds** is a distance that defines a group of seeds as part of the same group. The distance can be computed as the geodesic distance between the seeds centroids taking into account the border mask or the Eucledian distance between the centroids without any use of the border mask.
 
-![Seed Mask Generation Tab](images/seed_tab.png)
+![Seed Mask Generation Tab](./images/seed_tab.png)
 _Seed Mask Generation Tab_
 
 #### Load Seed Mask
 
 The pushbutton **Load**, when the **Use Seed Mask** checkbox is checked, allows for importing the seed mask from a folder location instead of generating it using the tool. The number of masks in the specified folder has to match the number of raw images. Once the folder path and common name are selected, pushing on "**Update Seed Mask**" will display the imported masks.
 
-![Import Seed Mask Tab](images/load_seed_mask.png)
+![Import Seed Mask Tab](./images/load_seed_mask.png)
 _Import Seed Mask Tab_
 
 #### Saving Images
@@ -190,5 +191,5 @@ The **Range** syntax for specifying specific image indices to be segmented from 
 
 The **Type** of images to be saved are (1) **Binary Mask** where all foreground is labeled 1 and the background 0. (2) **Labeled Mask** where the segmented Region of Interest are given a unique label, and (3) **As Shown in Preview** that allows to save a colored copy of the images as shown in the preview image with the same zoom, colors and text display.
 
-![Save Images Dialog](images/save_dialog.png)
+![Save Images Dialog](./images/save_dialog.png)
 _Save Images Dialog Window_
